@@ -5,6 +5,8 @@ description: Know what the package verifies and what remains application policy.
 
 The package treats response bodies, plist data, PKCS#12 containers, and certificates as untrusted. It applies byte/count/depth limits, strict XML and DER parsing, an algorithm allow-list, full CMS signer verification, and sanitized typed failures.
 
+Plist strings support the five predefined XML entities and numeric character references. For example, `&#65;` decodes to `A` and `&amp;#65;` stays literal as `&#65;`. Undeclared names such as `&copy;` and null character references are rejected.
+
 ## Integrity is not identity
 
 The default response mode is `signature`. It verifies that every CMS signature matches the attached content and an embedded signer certificate. It returns `valid: true` and `trusted: null`, with `SIGNER_TRUST_NOT_CHECKED`.

@@ -25,6 +25,13 @@ describe("plist decoder security", () => {
     expectMalformed('text<plist version="1.0"><string>x</string></plist>');
   });
 
+  it.each(["&copy;", "&undefined;", "&#0;", "&#x0;"])(
+    "rejects unsupported XML reference %s",
+    (reference) => {
+      expectMalformed(`<plist version="1.0"><string>${reference}</string></plist>`);
+    }
+  );
+
   it("rejects custom DTDs and entity declarations", () => {
     expectMalformed(`<!DOCTYPE plist [
       <!ENTITY secret SYSTEM "file:///etc/passwd">
@@ -158,14 +165,12 @@ describe("plist encoder security", () => {
       enumerable: true,
       get: () => "x",
     });
-    expect(captureError(() => encodePlist(withGetter as PlistValue)).code).toBe("MALFORMED_PLIST");
+    expect(captureError(() => encodePlist(withGetter)).code).toBe("MALFORMED_PLIST");
 
     const nonEnumerable = Object.defineProperty({}, "value", {
       enumerable: false,
       value: "x",
     });
-    expect(captureError(() => encodePlist(nonEnumerable as PlistValue)).code).toBe(
-      "MALFORMED_PLIST"
-    );
+    expect(captureError(() => encodePlist(nonEnumerable)).code).toBe("MALFORMED_PLIST");
   });
 });

@@ -1,5 +1,6 @@
 import { Buffer } from "node:buffer";
 
+import { EntityDecoder } from "@nodable/entities";
 import { XMLParser } from "fast-xml-parser";
 import { SyntaxValidator } from "fast-xml-validator";
 
@@ -358,6 +359,11 @@ export function decodePlist(
   const xml = removeSafeProlog(toXmlString(input, limits));
   assertValidXmlText(xml);
 
+  // The syntax validator checks reference syntax but accepts undeclared names.
+  if (/&(?!(?:amp|lt|gt|quot|apos|#[0-9]+|#x[\da-fA-F]+);)/u.test(xml)) {
+    throw malformedPlist("A plist contains an unsupported XML entity.");
+  }
+
   try {
     SyntaxValidator.validate(xml, { allowBooleanAttributes: false });
   } catch {
@@ -368,9 +374,12 @@ export function decodePlist(
     const parser = new XMLParser({
       allowBooleanAttributes: false,
       alwaysCreateTextNode: false,
-      // fast-xml-parser gates numeric character references with this option.
-      // XMLValidator has already rejected non-XML named entities and all DTDs.
-      htmlEntities: true,
+      // Decode XML and numeric references once, without enabling HTML entities.
+      entityDecoder: new EntityDecoder({
+        numericAllowed: true,
+        ncr: { nullNCR: "throw" },
+        limit: { applyLimitsTo: "all", maxExpandedLength: 100_000 },
+      }),
       ignoreAttributes: false,
       ignoreDeclaration: true,
       maxNestedTags: limits.maxPlistDepth + 2,

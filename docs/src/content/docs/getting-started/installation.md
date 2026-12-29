@@ -6,7 +6,7 @@ description: Install UDID Tools Core from npm.
 Install the stable package from npm:
 
 ```bash
-npm install @udid-tools/core@1.0.0
+npm install @udid-tools/core@1.0.1
 ```
 
 The package requires Node.js 22.14 or newer and is designed for trusted server-side environments. Do not bundle signing identities into browser code.
