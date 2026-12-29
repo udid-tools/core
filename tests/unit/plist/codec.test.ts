@@ -60,6 +60,12 @@ describe("plist codec", () => {
     expect(decodePlist(output)).toEqual({ a: `&<>"'\r\n`, z: "last" });
   });
 
+  it("decodes numeric XML references exactly once in keys and values", () => {
+    const source =
+      '<plist version="1.0"><dict><key>&#65;</key><string>&#x1F642;&amp;#65;</string></dict></plist>';
+    expect(decodePlist(source)).toEqual({ A: "🙂&#65;" });
+  });
+
   it("accepts the standard Apple prolog and documents without a prolog", () => {
     const withProlog = xml("hello");
     const withoutProlog = '<plist version="1.0"><string>hello</string></plist>';

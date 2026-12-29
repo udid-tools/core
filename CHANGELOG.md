@@ -7,6 +7,20 @@ Versioning]. Prereleases use npm's `beta` distribution tag.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-29
+
+### Fixed
+
+- Decode decimal and hexadecimal XML character references once using the supported
+  fast-xml-parser 5.12.2 decoder API. Reject undeclared named entities and null references
+  with the existing `MALFORMED_PLIST` error.
+
+### Security
+
+- Update the documentation, linting and test dependency trees to remove vulnerable
+  cross-spawn, minimatch, semver, postcss-selector-parser, css-what and domutils versions.
+- Refresh the pinned GitHub Actions for Node.js, Pages and CodeQL.
+
 ## [1.0.0] - 2026-11-23
 
 ### Changed
@@ -185,7 +199,8 @@ Versioning]. Prereleases use npm's `beta` distribution tag.
 
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/udid-tools/core/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/udid-tools/core/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/udid-tools/core/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/udid-tools/core/compare/v0.1.0-beta.13...v1.0.0
 [0.1.0-beta.13]: https://github.com/udid-tools/core/compare/v0.1.0-beta.12...v0.1.0-beta.13
 [0.1.0-beta.12]: https://github.com/udid-tools/core/compare/v0.1.0-beta.11...v0.1.0-beta.12

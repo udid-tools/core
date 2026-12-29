@@ -15,7 +15,7 @@ Security-first TypeScript primitives for Apple Profile Service profiles: generat
 ## Install
 
 ```bash
-npm install @udid-tools/core@1.0.0
+npm install @udid-tools/core@1.0.1
 ```
 
 The package is ESM-only, requires Node.js 22.14 or newer, and is intended for trusted server-side runtimes. It can also be installed from GitHub Packages under the same `@udid-tools/core` name after configuring the `@udid-tools` registry.
@@ -100,7 +100,7 @@ The default verification mode checks RSA/SHA-1 and RSA/SHA-256 signature integri
 
 ## Capability matrix
 
-| Capability                                  | `1.0.0`                                                                            |
+| Capability                                  | `1.0.1`                                                                            |
 | ------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Apple Profile Service payload               | Supported                                                                          |
 | Documented attributes                       | `UDID`, `VERSION`, `PRODUCT`, `SERIAL`, `MEID`, `IMEI`, `ICCID`, `MAC_ADDRESS_EN0` |
